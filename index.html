@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASK Branding — The Art of Delivering Success</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0a0a;         /* background */
+      --fg:#f5f5f5;         /* text */
+      --muted:#b3b3b3;      /* secondary text */
+      --brand:#7c3aed;      /* primary */
+      --brand-2:#22d3ee;    /* accent */
+      --card:#121212;       /* surfaces */
+      --line:#1f1f1f;       /* borders */
+      --success:#10b981;
+      --danger:#ef4444;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--fg); background:var(--bg);
+      line-height:1.5; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; scroll-behavior:smooth;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{width:min(1200px,92%); margin-inline:auto}
+    .btn{display:inline-flex; align-items:center; gap:.6rem; padding:.9rem 1.1rem; border-radius:14px; border:1px solid var(--line); background:linear-gradient(180deg,#151515,#0f0f0f); color:var(--fg); transition:.3s transform,.3s box-shadow,.3s border-color}
+    .btn:hover{transform:translateY(-2px); border-color:#2a2a2a; box-shadow:0 10px 25px rgba(124,58,237,.2)}
+    .btn.primary{background:linear-gradient(180deg, var(--brand), #5b23cd); border-color:transparent}
+    .tag{display:inline-block; padding:.3rem .7rem; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-weight:600; font-size:.85rem}
+    .pill{background:#111; border:1px solid #222; padding:.4rem .7rem; border-radius:999px; color:var(--muted); font-weight:600; font-size:.8rem}
+
+    /* ===== NAV ===== */
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter:saturate(160%) blur(8px); background:rgba(10,10,10,.65); border-bottom:1px solid var(--line)}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:.8rem 0}
+    .brand{display:flex; align-items:center; gap:.7rem}
+    .logo{width:36px; aspect-ratio:1; border-radius:10px; background:conic-gradient(from 210deg,var(--brand),var(--brand-2)); box-shadow:0 8px 24px rgba(124,58,237,.35)}
+    .brand h1{font-size:1.05rem; letter-spacing:.3px; margin:0}
+    .nav a{color:var(--muted)}
+    .nav-links{display:flex; gap:1.1rem; align-items:center}
+    .nav-links a{padding:.55rem .8rem; border-radius:10px}
+    .nav-links a:hover{background:#151515; color:var(--fg)}
+    .hamb{display:none}
+
+    /* ===== HERO ===== */
+    .hero{position:relative; padding:8rem 0 6rem; overflow:hidden}
+    .hero-grid{display:grid; grid-template-columns:1.25fr .9fr; gap:3rem; align-items:center}
+    .eyebrow{color:var(--brand-2); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.8rem}
+    .headline{font-size:clamp(2rem,5vw,3.75rem); line-height:1.05; font-weight:900; margin:.5rem 0 1rem}
+    .sub{color:var(--muted); font-size:clamp(1rem,1.6vw,1.2rem)}
+    .cta{display:flex; gap:1rem; margin-top:1.6rem}
+    .hero-media{position:relative}
+    .glass{position:absolute; inset:0; background:radial-gradient(50% 50% at 50% 0%, rgba(124,58,237,.25), transparent 60%), radial-gradient(50% 50% at 100% 100%, rgba(34,211,238,.15), transparent 50%)}
+    .hero-card{background:linear-gradient(180deg,#121212,#0c0c0c); border:1px solid var(--line); border-radius:22px; overflow:hidden; transform:rotate(-2deg); box-shadow:0 30px 60px rgba(0,0,0,.35)}
+    .hero-card img{height:420px; width:100%; object-fit:cover; filter:saturate(1.2) contrast(1.05)}
+
+    /* ===== MARQUEE ===== */
+    .marquee-wrap{border-block:1px solid var(--line); background:#0f0f0f}
+    .marquee{display:flex; gap:2rem; padding:1rem 0; overflow:hidden}
+    .marquee-track{display:flex; gap:3rem; animation:scroll 16s linear infinite}
+    @keyframes scroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+    .marquee img{height:28px; opacity:.8; filter:grayscale(1)}
+
+    /* ===== SECTIONS ===== */
+    section{padding:4.5rem 0}
+    .section-head{display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:2rem}
+    .section-head h2{font-size:clamp(1.4rem,3.2vw,2.2rem); margin:0; font-weight:800}
+    .muted{color:var(--muted)}
+
+    /* Services */
+    .grid{display:grid; gap:1.2rem}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:1.2rem; transition:.25s transform,.25s box-shadow,.25s border-color}
+    .card:hover{transform:translateY(-6px); border-color:#2a2a2a; box-shadow:0 20px 40px rgba(0,0,0,.35)}
+    .card h3{margin:.2rem 0 .6rem; font-size:1.1rem}
+    .card p{color:var(--muted)}
+    .chip{display:inline-flex; align-items:center; gap:.4rem; font-size:.8rem; padding:.35rem .6rem; background:#101010; border:1px solid #1e1e1e; border-radius:999px; color:var(--muted)}
+
+    /* Work */
+    .work{--size:260px}
+    .work .item{position:relative; border-radius:18px; overflow:hidden; border:1px solid var(--line); aspect-ratio:4/3; background:#111}
+    .work .item img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease}
+    .work .item:hover img{transform:scale(1.06)}
+    .work .label{position:absolute; left:12px; bottom:12px; padding:.45rem .7rem; background:rgba(0,0,0,.5); backdrop-filter:blur(3px); border:1px solid rgba(255,255,255,.08); border-radius:12px}
+
+    /* Stats */
+    .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1rem}
+    .stat{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:1.2rem}
+    .stat .num{font-size:2rem; font-weight:900}
+    .stat p{margin:.2rem 0 0; color:var(--muted)}
+
+    /* Testimonials */
+    .testi{position:relative}
+    .quote{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:1.5rem; min-height:160px}
+    .quote p{color:#d6d6d6; font-size:1.05rem}
+    .quote .who{margin-top:.8rem; color:var(--muted)}
+    .dots{display:flex; gap:.35rem; justify-content:center; margin-top:1rem}
+    .dot{width:8px; height:8px; border-radius:999px; background:#2a2a2a}
+    .dot.active{background:var(--brand)}
+
+    /* Contact */
+    form{display:grid; gap:1rem}
+    input, textarea{width:100%; padding:1rem; border-radius:14px; background:#0e0e0e; border:1px solid var(--line); color:var(--fg)}
+    textarea{min-height:140px}
+
+    /* Footer */
+    footer{padding:2.5rem 0; border-top:1px solid var(--line); color:var(--muted)}
+
+    /* Reveal */
+    .reveal{opacity:0; transform:translateY(12px)}
+
+    /* Mobile */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr; gap:2rem}
+      .grid-3{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr 1fr}
+      .nav-links{display:none}
+      .hamb{display:block}
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div id="cursor" style="position:fixed; inset:auto; width:14px; height:14px; border-radius:999px; border:2px solid var(--brand-2); pointer-events:none; z-index:60; transform:translate(-50%,-50%);"></div>
+
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo"></div>
+        <h1>ASK Branding</h1>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn">Let’s Talk</a>
+      </div>
+      <button class="hamb btn" id="hamb">Menu</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="glass"></div>
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">The Art of Delivering Success</span>
+        <h2 class="headline" id="headline">
+          We craft bold brands,
+          <br /> build magnetic content,
+          <br /> and turn attention into growth.
+        </h2>
+        <p class="sub">360° strategy, design, social media and performance—under one roof. Made in India, impact anywhere.</p>
+        <div class="cta">
+          <a href="#contact" class="btn primary">Start a Project</a>
+          <a href="#work" class="btn">See our Work</a>
+        </div>
+        <div style="margin-top:1rem; display:flex; gap:.6rem; flex-wrap:wrap">
+          <span class="pill">Brand Strategy</span>
+          <span class="pill">Social Media</span>
+          <span class="pill">Performance</span>
+          <span class="pill">Design</span>
+          <span class="pill">Video</span>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="hero-card reveal">
+          <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1600&auto=format&fit=crop" alt="agency" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MARQUEE (Clients) -->
+  <div class="marquee-wrap">
+    <div class="container marquee">
+      <div class="marquee-track">
+        <img src="https://dummyimage.com/120x28/ffffff/000&text=Client+1" alt="c1" />
+        <img src="https://dummyimage.com/120x28/ffffff/000&text=Client+2" alt="c2" />
+        <img src="https://dummyimage.com/120x28/ffffff/000&text=Client+3" alt="c3" />
+        <img src="https://dummyimage.com/120x28/ffffff/000&text=Client+4" alt="c4" />
+        <img src="https://dummyimage.com/120x28/ffffff/000&text=Client+5" alt="c5" />
+        <!-- duplicate for seamless -->
+        <img src="https://dummyimage.com/120x28/ffffff/000&text=Client+1" alt="c1" />
+        <img src="https://dummyimage.com/120x28/ffffff/000&text=Client+2" alt="c2" />
+        <img src="https://dummyimage.com/120x28/ffffff/000&text=Client+3" alt="c3" />
+        <img src="https://dummyimage.com/120x28/ffffff/000&text=Client+4" alt="c4" />
+        <img src="https://dummyimage.com/120x28/ffffff/000&text=Client+5" alt="c5" />
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services" class="container">
+    <div class="section-head">
+      <h2>Services</h2>
+      <span class="tag">Strategy → Creative → Scale</span>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <span class="chip">Brand</span>
+        <h3>Identity & Positioning</h3>
+        <p>From naming to visual systems and tone of voice. Build an unmistakable brand that moves markets.</p>
+      </div>
+      <div class="card reveal">
+        <span class="chip">Social</span>
+        <h3>Content & Community</h3>
+        <p>Always-on content, stories, reels, influencer collabs and creator ops that actually convert.</p>
+      </div>
+      <div class="card reveal">
+        <span class="chip">Performance</span>
+        <h3>Growth & Analytics</h3>
+        <p>Full-funnel performance with dashboards, experimentation and a relentless ROI focus.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="container">
+    <div class="section-head">
+      <h2>Selected Work</h2>
+      <a class="tag" href="#contact">Work with us</a>
+    </div>
+    <div class="grid grid-3 work">
+      <a class="item reveal" href="#" aria-label="Case Study 1">
+        <img src="https://images.unsplash.com/photo-1529336953121-ad5a0d43d0d2?q=80&w=1600&auto=format&fit=crop" alt="work" />
+        <div class="label">Real Estate — Reach +412%</div>
+      </a>
+      <a class="item reveal" href="#" aria-label="Case Study 2">
+        <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?q=80&w=1600&auto=format&fit=crop" alt="work" />
+        <div class="label">F&B — Viral Reels 12M</div>
+      </a>
+      <a class="item reveal" href="#" aria-label="Case Study 3">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1600&auto=format&fit=crop" alt="work" />
+        <div class="label">D2C — ROAS 5.4x</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT / STATS -->
+  <section id="about" class="container">
+    <div class="section-head">
+      <h2>About ASK</h2>
+      <span class="muted">An agency built around the power of the question.</span>
+    </div>
+    <div class="grid stats">
+      <div class="stat reveal">
+        <div class="num" data-count="47">0</div>
+        <p>Brands served</p>
+      </div>
+      <div class="stat reveal">
+        <div class="num" data-count="12">0</div>
+        <p>Industries</p>
+      </div>
+      <div class="stat reveal">
+        <div class="num" data-count="98">0</div>
+        <p>Retention %</p>
+      </div>
+      <div class="stat reveal">
+        <div class="num" data-count="7">0</div>
+        <p>Years building</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="container testi">
+    <div class="section-head">
+      <h2>What clients say</h2>
+      <span class="muted">Real words. Real results.</span>
+    </div>
+    <div class="quote reveal" id="quote">
+      <p>“ASK turned our scattered presence into a cohesive brand. We saw measurable lift in 30 days.”</p>
+      <div class="who">— Head of Marketing, Hospitality</div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="container">
+    <div class="section-head">
+      <h2>Let’s build something bold</h2>
+      <span class="muted">Tell us a bit about your goals and we’ll reply within 24 hours.</span>
+    </div>
+    <form action="https://formspree.io/f/your-id" method="POST" class="reveal">
+      <div class="grid" style="grid-template-columns:1fr 1fr; gap:1rem">
+        <input name="name" placeholder="Your name" required />
+        <input name="email" placeholder="Email" type="email" required />
+      </div>
+      <input name="company" placeholder="Company / Brand" />
+      <textarea name="message" placeholder="Project details, goals, timeline" required></textarea>
+      <button class="btn primary" type="submit">Send message</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; gap:1rem; align-items:center; flex-wrap:wrap">
+      <div>© <span id="year"></span> ASK Branding. All rights reserved.</div>
+      <div style="display:flex; gap:.6rem">
+        <a href="#" class="pill">Instagram</a>
+        <a href="#" class="pill">LinkedIn</a>
+        <a href="#" class="pill">Behance</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP (for subtle extras) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const hamb = document.getElementById('hamb');
+    const navLinks = document.getElementById('navLinks');
+    hamb?.addEventListener('click',()=>{
+      const open = getComputedStyle(navLinks).display !== 'none';
+      navLinks.style.display = open ? 'none':'flex';
+    });
+
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    window.addEventListener('mousemove', e=>{
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+    });
+
+    // Headline split + stagger
+    const headline = document.getElementById('headline');
+    headline.innerHTML = headline.textContent.split(/(\s+)/).map(w=> w.trim()? `<span class="hero-word">${w}</span>` : w).join('');
+    gsap.set('.hero-word',{display:'inline-block', y:18, opacity:0});
+    gsap.to('.hero-word',{y:0, opacity:1, duration:.7, ease:'power3.out', stagger:.03, delay:.1});
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((entry)=>{
+        if(entry.isIntersecting){
+          entry.target.animate([
+            {opacity:0, transform:'translateY(14px)'},
+            {opacity:1, transform:'translateY(0)'}
+          ], {duration:500, easing:'cubic-bezier(.2,.7,.2,1)', fill:'forwards'});
+          io.unobserve(entry.target);
+        }
+      })
+    },{threshold:.18});
+    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+    // Parallax on hero image
+    gsap.to('.hero-card img',{
+      yPercent:10,
+      scrollTrigger:{
+        trigger:'.hero', start:'top top', end:'bottom top', scrub:true
+      }
+    });
+
+    // Counters
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    function count(el){
+      const end = parseInt(el.dataset.count,10) || 0;
+      const start = 0; const d = 1000; const t0 = performance.now();
+      function step(t){
+        const p = Math.min(1, (t - t0)/d);
+        const val = Math.round(start + (end - start)*easeOut(p));
+        el.textContent = val;
+        if(p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    document.querySelectorAll('.stat .num').forEach((el)=>{
+      const obs = new IntersectionObserver((e)=>{
+        e.forEach(x=>{ if(x.isIntersecting){ count(el); obs.disconnect(); } });
+      },{threshold:.6});
+      obs.observe(el);
+    });
+
+    // Testimonials slider
+    const quotes = [
+      {q:'“ASK turned our scattered presence into a cohesive brand. We saw measurable lift in 30 days.”', w:'— Head of Marketing, Hospitality'},
+      {q:'“The reels went crazy. But more importantly, footfall and reservations did too.”', w:'— Owner, Restaurant Chain'},
+      {q:'“Transparent, fast and ROI-obsessed. Exactly what we needed in a partner.”', w:'— Director, D2C Apparel'}
+    ];
+    const quoteEl = document.getElementById('quote');
+    const dots = document.getElementById('dots');
+    quotes.forEach((_,i)=>{
+      const d=document.createElement('div'); d.className='dot'+(i===0?' active':''); dots.appendChild(d);
+    });
+    let idx=0; setInterval(()=>{
+      idx=(idx+1)%quotes.length;
+      const item=quotes[idx];
+      quoteEl.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).onfinish=()=>{
+        quoteEl.querySelector('p').textContent=item.q;
+        quoteEl.querySelector('.who').textContent=item.w;
+        quoteEl.animate([{opacity:0},{opacity:1}],{duration:220,fill:'forwards'});
+        [...dots.children].forEach((d,i)=> d.classList.toggle('active', i===idx));
+      };
+    },4000);
+  </script>
+</body>
+</html>
